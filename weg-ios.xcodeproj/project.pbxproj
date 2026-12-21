@@ -3,10 +3,19 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F10000000000000000000001 /* WEGApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000001 /* WEGApp.swift */; };
+		F10000000000000000000002 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000002 /* Catalog.swift */; };
+		F10000000000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000003 /* ContentView.swift */; };
+		F10000000000000000000004 /* LocalAssetImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000004 /* LocalAssetImage.swift */; };
+		F10000000000000000000005 /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000005 /* StudyView.swift */; };
+		F10000000000000000000006 /* CatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000006 /* CatalogTests.swift */; };
+		F10000000000000000000007 /* WEG_Data_20261216-191458Z in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000007 /* WEG_Data_20261216-191458Z */; };
+		F10000000000000000000008 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = F30000000000000000000001 /* FirebaseCore */; };
+		F10000000000000000000009 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = F30000000000000000000002 /* FirebaseAnalytics */; };
 		54C34C7F536801431A789854 /* Pods_weg_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8A40A04DB30F6F3906C48F93 /* Pods_weg_ios.framework */; };
 		6EE3870167EAC23A0075D19C /* Pods_weg_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FA92A0820F11FBB006E7AE6 /* Pods_weg_ios.framework */; };
 		7F0629E623FA9C2CA31F796C /* Pods_wegUnitTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7A975C1801A0E2E8EB9BF8A /* Pods_wegUnitTests.framework */; };
@@ -21,7 +30,6 @@
 		8F6062822162F82D005F4BEB /* repoUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6062812162F82C005F4BEB /* repoUnitTests.swift */; };
 		8F6062842162F91E005F4BEB /* getAllResponse.json in Resources */ = {isa = PBXBuildFile; fileRef = 8F6062832162F91E005F4BEB /* getAllResponse.json */; };
 		8F6912C520A3BA770011C942 /* EquipmentDetailRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6912C420A3BA770011C942 /* EquipmentDetailRow.swift */; };
-		8F6912C720A3BA910011C942 /* EquipmentDetailRow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F6912C620A3BA910011C942 /* EquipmentDetailRow.xib */; };
 		8F6912C920A46C1A0011C942 /* UILabel+BoldUnderline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6912C820A46C1A0011C942 /* UILabel+BoldUnderline.swift */; };
 		8F79EE86208F5EA7002E95F9 /* Equipment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79EE85208F5EA7002E95F9 /* Equipment.swift */; };
 		8F79EE88208F5F6A002E95F9 /* Land.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79EE87208F5F6A002E95F9 /* Land.swift */; };
@@ -33,20 +41,15 @@
 		8F8B270F20F11AA4002A4617 /* EquipmentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1C830C209631D400570C8D /* EquipmentViewController.swift */; };
 		8F8B271020F11AA4002A4617 /* EquipmentCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1C830E2096349400570C8D /* EquipmentCollectionViewCell.swift */; };
 		8F8B271120F11AA4002A4617 /* EquipmentDetailRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6912C420A3BA770011C942 /* EquipmentDetailRow.swift */; };
-		8F8B271220F11AA4002A4617 /* EquipmentDetailRow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F6912C620A3BA910011C942 /* EquipmentDetailRow.xib */; };
 		8F8B271320F11AA9002A4617 /* CardsSetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE320A9B25900ED7C5B /* CardsSetupViewController.swift */; };
 		8F8B271420F11AA9002A4617 /* CardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE520A9B30200ED7C5B /* CardsViewController.swift */; };
-		8F8B271520F11AA9002A4617 /* ButtonRow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8FD30BE720A9B7DF00ED7C5B /* ButtonRow.xib */; };
 		8F8B271620F11AA9002A4617 /* ButtonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE920A9BE7300ED7C5B /* ButtonRow.swift */; };
 		8F8B271E20F11AB2002A4617 /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 8F90342720B6DF390077518F /* loading.json */; };
 		8F8B271F20F11AB2002A4617 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90342920B6E6AD0077518F /* LoadingView.swift */; };
-		8F8B272020F11AB2002A4617 /* LoadingView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F90342C20B6E6DD0077518F /* LoadingView.xib */; };
 		8F8B272120F11AC1002A4617 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC11C65208EB31C00B083F8 /* AppDelegate.swift */; };
 		8F8B272220F11AC1002A4617 /* EquipmentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1C82FD2094AEF200570C8D /* EquipmentRepository.swift */; };
 		8F8B272320F11AC1002A4617 /* Filesystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1C82FF2094E3DD00570C8D /* Filesystem.swift */; };
 		8F8B272620F11AC4002A4617 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C6E208EB31D00B083F8 /* Assets.xcassets */; };
-		8F8B272720F11ACB002A4617 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C70208EB31D00B083F8 /* LaunchScreen.storyboard */; };
-		8F8B272820F11ACB002A4617 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C6B208EB31C00B083F8 /* Main.storyboard */; };
 		8F8B272920F11C61002A4617 /* Equipment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79EE85208F5EA7002E95F9 /* Equipment.swift */; };
 		8F8B272A20F11C61002A4617 /* Land.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79EE87208F5F6A002E95F9 /* Land.swift */; };
 		8F8B272B20F11C61002A4617 /* Sea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79EE89208F5F72002E95F9 /* Sea.swift */; };
@@ -62,7 +65,6 @@
 		8F8B273520F11CCF002A4617 /* CodingUserInfoKey+Context.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F98123C20B9C5A600681630 /* CodingUserInfoKey+Context.swift */; };
 		8F90342820B6DF390077518F /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 8F90342720B6DF390077518F /* loading.json */; };
 		8F90342A20B6E6AD0077518F /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90342920B6E6AD0077518F /* LoadingView.swift */; };
-		8F90342D20B6E6DD0077518F /* LoadingView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F90342C20B6E6DD0077518F /* LoadingView.xib */; };
 		8F98121A20B99DD100681630 /* Equipment.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 8F98121820B99DD100681630 /* Equipment.xcdatamodeld */; };
 		8F98123D20B9C5A600681630 /* CodingUserInfoKey+Context.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F98123C20B9C5A600681630 /* CodingUserInfoKey+Context.swift */; };
 		8F9A74312129A50200C4CA07 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8F9A74302129A50200C4CA07 /* GoogleService-Info.plist */; };
@@ -73,16 +75,11 @@
 		8FC0051B209896F100E04417 /* UIView+ActivityIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC0051A209896F100E04417 /* UIView+ActivityIndicator.swift */; };
 		8FC0051D209896FD00E04417 /* UIViewController+PresentAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC0051C209896FC00E04417 /* UIViewController+PresentAlert.swift */; };
 		8FC11C66208EB31C00B083F8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC11C65208EB31C00B083F8 /* AppDelegate.swift */; };
-		8FC11C6D208EB31C00B083F8 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C6B208EB31C00B083F8 /* Main.storyboard */; };
 		8FC11C6F208EB31D00B083F8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C6E208EB31D00B083F8 /* Assets.xcassets */; };
-		8FC11C72208EB31D00B083F8 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FC11C70208EB31D00B083F8 /* LaunchScreen.storyboard */; };
 		8FD30BE420A9B25900ED7C5B /* CardsSetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE320A9B25900ED7C5B /* CardsSetupViewController.swift */; };
 		8FD30BE620A9B30200ED7C5B /* CardsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE520A9B30200ED7C5B /* CardsViewController.swift */; };
-		8FD30BE820A9B7DF00ED7C5B /* ButtonRow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8FD30BE720A9B7DF00ED7C5B /* ButtonRow.xib */; };
 		8FD30BEA20A9BE7300ED7C5B /* ButtonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD30BE920A9BE7300ED7C5B /* ButtonRow.swift */; };
 		8FD6A53E2210AC5D00C5B09A /* WegAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD6A53D2210AC5D00C5B09A /* WegAnalytics.swift */; };
-		8FE6670E22345C8A00B4DF00 /* equipment.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FE6670D22345C8A00B4DF00 /* equipment.storyboard */; };
-		8FE6671022345CAB00B4DF00 /* cards.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8FE6670F22345CAB00B4DF00 /* cards.storyboard */; };
 		A0D15E95646DF73AD369B1D9 /* Pods_weg_ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FA92A0820F11FBB006E7AE6 /* Pods_weg_ios.framework */; };
 /* End PBXBuildFile section */
 
@@ -112,7 +109,6 @@
 		8F6062812162F82C005F4BEB /* repoUnitTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = repoUnitTests.swift; sourceTree = "<group>"; };
 		8F6062832162F91E005F4BEB /* getAllResponse.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = getAllResponse.json; sourceTree = "<group>"; };
 		8F6912C420A3BA770011C942 /* EquipmentDetailRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EquipmentDetailRow.swift; sourceTree = "<group>"; };
-		8F6912C620A3BA910011C942 /* EquipmentDetailRow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = EquipmentDetailRow.xib; sourceTree = "<group>"; };
 		8F6912C820A46C1A0011C942 /* UILabel+BoldUnderline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+BoldUnderline.swift"; sourceTree = "<group>"; };
 		8F79EE85208F5EA7002E95F9 /* Equipment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equipment.swift; sourceTree = "<group>"; };
 		8F79EE87208F5F6A002E95F9 /* Land.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Land.swift; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.swift; };
@@ -124,7 +120,6 @@
 		8F8B270820F11A45002A4617 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8F90342720B6DF390077518F /* loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = loading.json; sourceTree = "<group>"; };
 		8F90342920B6E6AD0077518F /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
-		8F90342C20B6E6DD0077518F /* LoadingView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoadingView.xib; sourceTree = "<group>"; };
 		8F98121920B99DD100681630 /* Equipment.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Equipment.xcdatamodel; sourceTree = "<group>"; };
 		8F98123C20B9C5A600681630 /* CodingUserInfoKey+Context.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CodingUserInfoKey+Context.swift"; sourceTree = "<group>"; };
 		8F9A74302129A50200C4CA07 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -137,16 +132,18 @@
 		8FC0051C209896FC00E04417 /* UIViewController+PresentAlert.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIViewController+PresentAlert.swift"; sourceTree = "<group>"; };
 		8FC11C62208EB31C00B083F8 /* weg-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "weg-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FC11C65208EB31C00B083F8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		8FC11C6C208EB31C00B083F8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		8FC11C6E208EB31D00B083F8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		8FC11C71208EB31D00B083F8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F20000000000000000000001 /* WEGApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WEGApp.swift; sourceTree = "<group>"; };
+		F20000000000000000000002 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		F20000000000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F20000000000000000000004 /* LocalAssetImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalAssetImage.swift; sourceTree = "<group>"; };
+		F20000000000000000000005 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
+		F20000000000000000000006 /* CatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogTests.swift; sourceTree = "<group>"; };
+		F20000000000000000000007 /* WEG_Data_20261216-191458Z */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "WEG_Data_20261216-191458Z"; sourceTree = "<group>"; };
 		8FD30BE320A9B25900ED7C5B /* CardsSetupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsSetupViewController.swift; sourceTree = "<group>"; };
 		8FD30BE520A9B30200ED7C5B /* CardsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsViewController.swift; sourceTree = "<group>"; };
-		8FD30BE720A9B7DF00ED7C5B /* ButtonRow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ButtonRow.xib; sourceTree = "<group>"; };
 		8FD30BE920A9BE7300ED7C5B /* ButtonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonRow.swift; sourceTree = "<group>"; };
 		8FD6A53D2210AC5D00C5B09A /* WegAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WegAnalytics.swift; sourceTree = "<group>"; };
-		8FE6670D22345C8A00B4DF00 /* equipment.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = equipment.storyboard; sourceTree = "<group>"; };
-		8FE6670F22345CAB00B4DF00 /* cards.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = cards.storyboard; sourceTree = "<group>"; };
 		98CFA5E9F005148975EA2FF5 /* Pods-weg-ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-weg-ios.release.xcconfig"; path = "Pods/Target Support Files/Pods-weg-ios/Pods-weg-ios.release.xcconfig"; sourceTree = "<group>"; };
 		B7A975C1801A0E2E8EB9BF8A /* Pods_wegUnitTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_wegUnitTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD48C79C241AFEB09A0BE9E6 /* Pods-wegUnitTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-wegUnitTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-wegUnitTests/Pods-wegUnitTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -157,11 +154,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8FA92A0120F11FBB006E7AE6 /* GoogleToolboxForMac.framework in Frameworks */,
-				8FA92A0320F11FBB006E7AE6 /* Kingfisher.framework in Frameworks */,
-				8FA92A0520F11FBB006E7AE6 /* Lottie.framework in Frameworks */,
-				8FA92A0720F11FBB006E7AE6 /* nanopb.framework in Frameworks */,
-				7F0629E623FA9C2CA31F796C /* Pods_wegUnitTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,9 +161,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				54C34C7F536801431A789854 /* Pods_weg_ios.framework in Frameworks */,
-				A0D15E95646DF73AD369B1D9 /* Pods_weg_ios.framework in Frameworks */,
-				6EE3870167EAC23A0075D19C /* Pods_weg_ios.framework in Frameworks */,
+				F10000000000000000000008 /* FirebaseCore in Frameworks */,
+				F10000000000000000000009 /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -221,12 +212,10 @@
 		8F79EE83208F5E44002E95F9 /* Equipment */ = {
 			isa = PBXGroup;
 			children = (
-				8FE6670D22345C8A00B4DF00 /* equipment.storyboard */,
 				8F1C830A209631BB00570C8D /* EquipmentCollectionViewController.swift */,
 				8F1C830C209631D400570C8D /* EquipmentViewController.swift */,
 				8F1C830E2096349400570C8D /* EquipmentCollectionViewCell.swift */,
 				8F6912C420A3BA770011C942 /* EquipmentDetailRow.swift */,
-				8F6912C620A3BA910011C942 /* EquipmentDetailRow.xib */,
 			);
 			path = Equipment;
 			sourceTree = "<group>";
@@ -236,9 +225,7 @@
 			children = (
 				8FD30BE320A9B25900ED7C5B /* CardsSetupViewController.swift */,
 				8FD30BE520A9B30200ED7C5B /* CardsViewController.swift */,
-				8FD30BE720A9B7DF00ED7C5B /* ButtonRow.xib */,
 				8FD30BE920A9BE7300ED7C5B /* ButtonRow.swift */,
-				8FE6670F22345CAB00B4DF00 /* cards.storyboard */,
 			);
 			path = Cards;
 			sourceTree = "<group>";
@@ -246,6 +233,7 @@
 		8F8B270520F11A45002A4617 /* wegUnitTests */ = {
 			isa = PBXGroup;
 			children = (
+				F20000000000000000000006 /* CatalogTests.swift */,
 				8F6062832162F91E005F4BEB /* getAllResponse.json */,
 				8F6062812162F82C005F4BEB /* repoUnitTests.swift */,
 				8F8B270620F11A45002A4617 /* equipmentCollectionViewTests.swift */,
@@ -259,7 +247,6 @@
 			children = (
 				8F90342720B6DF390077518F /* loading.json */,
 				8F90342920B6E6AD0077518F /* LoadingView.swift */,
-				8F90342C20B6E6DD0077518F /* LoadingView.xib */,
 			);
 			path = Animations;
 			sourceTree = "<group>";
@@ -267,10 +254,10 @@
 		8FC11C59208EB31C00B083F8 = {
 			isa = PBXGroup;
 			children = (
+				F20000000000000000000007 /* WEG_Data_20261216-191458Z */,
 				8FC11C64208EB31C00B083F8 /* weg-ios */,
 				8F8B270520F11A45002A4617 /* wegUnitTests */,
 				8FC11C63208EB31C00B083F8 /* Products */,
-				F80E35212F5F1AAED14171FA /* Pods */,
 				4C8959ECE461B3ADB4A28F48 /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -287,6 +274,11 @@
 		8FC11C64208EB31C00B083F8 /* weg-ios */ = {
 			isa = PBXGroup;
 			children = (
+				F20000000000000000000001 /* WEGApp.swift */,
+				F20000000000000000000002 /* Catalog.swift */,
+				F20000000000000000000003 /* ContentView.swift */,
+				F20000000000000000000004 /* LocalAssetImage.swift */,
+				F20000000000000000000005 /* StudyView.swift */,
 				8F90342B20B6E6C60077518F /* Animations */,
 				8F1C830520962B3200570C8D /* Extensions */,
 				8F79EE84208F5E4C002E95F9 /* Cards */,
@@ -299,22 +291,9 @@
 				8F9A74302129A50200C4CA07 /* GoogleService-Info.plist */,
 				8F1C83012094E3F500570C8D /* Info.plist */,
 				8FC11C6E208EB31D00B083F8 /* Assets.xcassets */,
-				8FC11C70208EB31D00B083F8 /* LaunchScreen.storyboard */,
-				8FC11C6B208EB31C00B083F8 /* Main.storyboard */,
 				8F98121820B99DD100681630 /* Equipment.xcdatamodeld */,
 			);
 			path = "weg-ios";
-			sourceTree = "<group>";
-		};
-		F80E35212F5F1AAED14171FA /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				0CE54F0CEC421B015A91736D /* Pods-weg-ios.debug.xcconfig */,
-				98CFA5E9F005148975EA2FF5 /* Pods-weg-ios.release.xcconfig */,
-				BD48C79C241AFEB09A0BE9E6 /* Pods-wegUnitTests.debug.xcconfig */,
-				6DD22F672D562D78937AC16E /* Pods-wegUnitTests.release.xcconfig */,
-			);
-			name = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -324,11 +303,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8F8B270D20F11A45002A4617 /* Build configuration list for PBXNativeTarget "wegUnitTests" */;
 			buildPhases = (
-				AE59E826BF202F243092C664 /* [CP] Check Pods Manifest.lock */,
 				8F8B270020F11A45002A4617 /* Sources */,
 				8F8B270120F11A45002A4617 /* Frameworks */,
-				8F8B270220F11A45002A4617 /* Resources */,
-				51E519A9F3E02D9905DC1138 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -344,12 +320,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8FC11C76208EB31D00B083F8 /* Build configuration list for PBXNativeTarget "weg-ios" */;
 			buildPhases = (
-				2BAAAC21DB70D238DEC66478 /* [CP] Check Pods Manifest.lock */,
 				8FC11C5E208EB31C00B083F8 /* Sources */,
 				8FC11C5F208EB31C00B083F8 /* Frameworks */,
 				8FC11C60208EB31C00B083F8 /* Resources */,
-				8F62EA9720B8CCF60054955E /* Run Script */,
-				52D09EA544F6DBB94D5474A1 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -359,6 +332,10 @@
 			productName = "weg-ios";
 			productReference = 8FC11C62208EB31C00B083F8 /* weg-ios.app */;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				F30000000000000000000001 /* FirebaseCore */,
+				F30000000000000000000002 /* FirebaseAnalytics */,
+			);
 		};
 /* End PBXNativeTarget section */
 
@@ -380,7 +357,7 @@
 				};
 			};
 			buildConfigurationList = 8FC11C5D208EB31C00B083F8 /* Build configuration list for PBXProject "weg-ios" */;
-			compatibilityVersion = "Xcode 10.0";
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -388,6 +365,9 @@
 				Base,
 			);
 			mainGroup = 8FC11C59208EB31C00B083F8;
+			packageReferences = (
+				F40000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = 8FC11C63208EB31C00B083F8 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -399,35 +379,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		8F8B270220F11A45002A4617 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8F8B271520F11AA9002A4617 /* ButtonRow.xib in Resources */,
-				8F6062842162F91E005F4BEB /* getAllResponse.json in Resources */,
-				8F8B272720F11ACB002A4617 /* LaunchScreen.storyboard in Resources */,
-				8F8B272020F11AB2002A4617 /* LoadingView.xib in Resources */,
-				8F8B271220F11AA4002A4617 /* EquipmentDetailRow.xib in Resources */,
-				8F8B272620F11AC4002A4617 /* Assets.xcassets in Resources */,
-				8F8B272820F11ACB002A4617 /* Main.storyboard in Resources */,
-				8F8B271E20F11AB2002A4617 /* loading.json in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		8FC11C60208EB31C00B083F8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8FD30BE820A9B7DF00ED7C5B /* ButtonRow.xib in Resources */,
 				8F9A74312129A50200C4CA07 /* GoogleService-Info.plist in Resources */,
-				8F90342D20B6E6DD0077518F /* LoadingView.xib in Resources */,
-				8F6912C720A3BA910011C942 /* EquipmentDetailRow.xib in Resources */,
-				8FC11C72208EB31D00B083F8 /* LaunchScreen.storyboard in Resources */,
-				8F90342820B6DF390077518F /* loading.json in Resources */,
-				8FE6670E22345C8A00B4DF00 /* equipment.storyboard in Resources */,
 				8FC11C6F208EB31D00B083F8 /* Assets.xcassets in Resources */,
-				8FE6671022345CAB00B4DF00 /* cards.storyboard in Resources */,
-				8FC11C6D208EB31C00B083F8 /* Main.storyboard in Resources */,
+				F10000000000000000000007 /* WEG_Data_20261216-191458Z in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -552,32 +510,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8F8B273320F11CCF002A4617 /* UILabel+BoldUnderline.swift in Sources */,
-				8F8B272220F11AC1002A4617 /* EquipmentRepository.swift in Sources */,
-				8F8B273020F11CCF002A4617 /* UIColor+AppColors.swift in Sources */,
-				8F8B271320F11AA9002A4617 /* CardsSetupViewController.swift in Sources */,
-				8F8B272A20F11C61002A4617 /* Land.swift in Sources */,
-				8F8B272E20F11C9C002A4617 /* Equipment.xcdatamodeld in Sources */,
-				8F8B272F20F11CCF002A4617 /* UIViewController+PresentAlert.swift in Sources */,
-				8F8B272B20F11C61002A4617 /* Sea.swift in Sources */,
-				8F8B271420F11AA9002A4617 /* CardsViewController.swift in Sources */,
-				8F8B271F20F11AB2002A4617 /* LoadingView.swift in Sources */,
-				8F8B270720F11A45002A4617 /* equipmentCollectionViewTests.swift in Sources */,
-				8F8B271020F11AA4002A4617 /* EquipmentCollectionViewCell.swift in Sources */,
-				8F8B270E20F11AA4002A4617 /* EquipmentCollectionViewController.swift in Sources */,
-				8F8B273420F11CCF002A4617 /* Array+Shuffle.swift in Sources */,
-				8F8B271120F11AA4002A4617 /* EquipmentDetailRow.swift in Sources */,
-				8F8B273220F11CCF002A4617 /* UIView+ActivityIndicator.swift in Sources */,
-				8F8B272920F11C61002A4617 /* Equipment.swift in Sources */,
-				8F8B271620F11AA9002A4617 /* ButtonRow.swift in Sources */,
-				8F8B270F20F11AA4002A4617 /* EquipmentViewController.swift in Sources */,
-				8F8B272120F11AC1002A4617 /* AppDelegate.swift in Sources */,
-				8F8B272C20F11C61002A4617 /* Air.swift in Sources */,
-				8F8B272D20F11C61002A4617 /* Gun.swift in Sources */,
-				8F8B273120F11CCF002A4617 /* UILabel+IBDesignable.swift in Sources */,
-				8F8B272320F11AC1002A4617 /* Filesystem.swift in Sources */,
-				8F8B273520F11CCF002A4617 /* CodingUserInfoKey+Context.swift in Sources */,
-				8F6062822162F82D005F4BEB /* repoUnitTests.swift in Sources */,
+				F10000000000000000000006 /* CatalogTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -585,31 +518,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8F1C82FE2094AEF200570C8D /* EquipmentRepository.swift in Sources */,
-				8F79EE88208F5F6A002E95F9 /* Land.swift in Sources */,
-				8F79EE8C208F5F79002E95F9 /* Air.swift in Sources */,
-				8F90342A20B6E6AD0077518F /* LoadingView.swift in Sources */,
-				8F1C83042094E47600570C8D /* UIColor+AppColors.swift in Sources */,
-				8FD30BE620A9B30200ED7C5B /* CardsViewController.swift in Sources */,
-				8F6912C920A46C1A0011C942 /* UILabel+BoldUnderline.swift in Sources */,
-				8F1C83002094E3DD00570C8D /* Filesystem.swift in Sources */,
-				8FD30BE420A9B25900ED7C5B /* CardsSetupViewController.swift in Sources */,
-				8FC0051B209896F100E04417 /* UIView+ActivityIndicator.swift in Sources */,
-				8F6912C520A3BA770011C942 /* EquipmentDetailRow.swift in Sources */,
-				8F2DACE620B05B1C00F908FB /* Array+Shuffle.swift in Sources */,
+				F10000000000000000000001 /* WEGApp.swift in Sources */,
+				F10000000000000000000002 /* Catalog.swift in Sources */,
+				F10000000000000000000003 /* ContentView.swift in Sources */,
+				F10000000000000000000004 /* LocalAssetImage.swift in Sources */,
+				F10000000000000000000005 /* StudyView.swift in Sources */,
 				8FC11C66208EB31C00B083F8 /* AppDelegate.swift in Sources */,
-				8F1C830720962B5F00570C8D /* UILabel+IBDesignable.swift in Sources */,
-				8FC0051D209896FD00E04417 /* UIViewController+PresentAlert.swift in Sources */,
-				8F79EE86208F5EA7002E95F9 /* Equipment.swift in Sources */,
-				8FD30BEA20A9BE7300ED7C5B /* ButtonRow.swift in Sources */,
-				8F1C830B209631BB00570C8D /* EquipmentCollectionViewController.swift in Sources */,
-				8F98123D20B9C5A600681630 /* CodingUserInfoKey+Context.swift in Sources */,
-				8F1C830D209631D400570C8D /* EquipmentViewController.swift in Sources */,
 				8FD6A53E2210AC5D00C5B09A /* WegAnalytics.swift in Sources */,
-				8F79EE8E208F5F81002E95F9 /* Gun.swift in Sources */,
-				8F1C830F2096349400570C8D /* EquipmentCollectionViewCell.swift in Sources */,
-				8F79EE8A208F5F72002E95F9 /* Sea.swift in Sources */,
-				8F98121A20B99DD100681630 /* Equipment.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -624,34 +539,41 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		8FC11C6B208EB31C00B083F8 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				8FC11C6C208EB31C00B083F8 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		8FC11C70208EB31D00B083F8 /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				8FC11C71208EB31D00B083F8 /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
 /* End PBXVariantGroup section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F40000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F30000000000000000000001 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F40000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		F30000000000000000000002 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F40000000000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F8B270B20F11A45002A4617 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BD48C79C241AFEB09A0BE9E6 /* Pods-wegUnitTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 7S77A6SK97;
 				INFOPLIST_FILE = wegUnitTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -659,7 +581,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.jamesjmtaylor.wegUnitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/weg-ios.app/weg-ios";
 			};
@@ -667,13 +589,12 @@
 		};
 		8F8B270C20F11A45002A4617 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6DD22F672D562D78937AC16E /* Pods-wegUnitTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 7S77A6SK97;
 				INFOPLIST_FILE = wegUnitTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -681,7 +602,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.jamesjmtaylor.wegUnitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/weg-ios.app/weg-ios";
 			};
@@ -738,7 +659,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -792,7 +713,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -803,7 +724,6 @@
 		};
 		8FC11C77208EB31D00B083F8 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0CE54F0CEC421B015A91736D /* Pods-weg-ios.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -811,7 +731,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 3UNUY4A2PK;
 				INFOPLIST_FILE = "weg-ios/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -820,14 +740,13 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
 		8FC11C78208EB31D00B083F8 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 98CFA5E9F005148975EA2FF5 /* Pods-weg-ios.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -835,7 +754,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 3UNUY4A2PK;
 				INFOPLIST_FILE = "weg-ios/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -844,7 +763,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

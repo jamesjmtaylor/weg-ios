@@ -1,0 +1,246 @@
+import SwiftUI
+
+struct CatalogRootView: View {
+    @State private var catalog: Catalog?
+    @State private var loadError: String?
+    @State private var isLoading = false
+
+    var body: some View {
+        Group {
+            if let catalog {
+                CatalogTabsView(catalog: catalog)
+            } else if isLoading {
+                ProgressView("Loading equipment catalog")
+            } else {
+                ContentUnavailableView {
+                    Label("Catalog unavailable", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text(loadError ?? "The bundled equipment catalog could not be loaded.")
+                } actions: {
+                    Button("Try Again", action: loadCatalog)
+                }
+            }
+        }
+        .task {
+            loadCatalog()
+        }
+    }
+
+    private func loadCatalog() {
+        guard !isLoading else { return }
+        isLoading = true
+        loadError = nil
+        Task {
+            do {
+                let loadedCatalog = try await Task.detached(priority: .userInitiated) {
+                    try Catalog.load()
+                }.value
+                catalog = loadedCatalog
+            } catch {
+                loadError = error.localizedDescription
+            }
+            isLoading = false
+        }
+    }
+}
+
+private struct CatalogTabsView: View {
+    let catalog: Catalog
+
+    var body: some View {
+        TabView {
+            ForEach(EquipmentDomain.allCases) { domain in
+                NavigationStack {
+                    CatalogBrowseView(catalog: catalog, domain: domain)
+                }
+                .tabItem {
+                    Label(domain.title, systemImage: domain.symbol)
+                }
+            }
+            NavigationStack {
+                StudySetupView(catalog: catalog)
+            }
+            .tabItem {
+                Label("Cards", systemImage: "rectangle.stack")
+            }
+        }
+    }
+}
+
+private extension EquipmentDomain {
+    var symbol: String {
+        switch self {
+        case .land: "truck.box"
+        case .air: "airplane"
+        case .sea: "ferry"
+        }
+    }
+}
+
+private struct CatalogBrowseView: View {
+    let catalog: Catalog
+    let domain: EquipmentDomain
+    @State private var query = ""
+
+    private var results: [CatalogEntry] {
+        catalog.entries(for: domain).filter { $0.matches(query) }
+    }
+
+    var body: some View {
+        ScrollView {
+            if results.isEmpty {
+                ContentUnavailableView.search(text: query)
+                    .padding(.top, 48)
+            } else {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                    ForEach(results) { entry in
+                        NavigationLink(value: entry) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                LocalAssetImage(url: imageURL(for: entry), fit: false)
+                                    .frame(height: 110)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                Text(entry.name)
+                                    .font(.subheadline)
+                                    .lineLimit(3)
+                                    .multilineTextAlignment(.leading)
+                                    .foregroundStyle(.primary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .padding(8)
+                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding()
+            }
+        }
+        .navigationTitle(domain.title)
+        .searchable(text: $query, prompt: "Search equipment")
+        .onSubmit(of: .search) {
+            WEGAnalytics.search(query: query, resultCount: results.count)
+        }
+        .navigationDestination(for: CatalogEntry.self) { entry in
+            EquipmentDetailView(catalog: catalog, entry: entry)
+        }
+        .onAppear {
+            WEGAnalytics.viewItemList(category: domain.title)
+        }
+    }
+
+    private func imageURL(for entry: CatalogEntry) -> URL? {
+        try? catalog.assetURL(for: entry.imagePath)
+    }
+}
+
+private struct EquipmentDetailView: View {
+    let catalog: Catalog
+    let entry: CatalogEntry
+    @State private var detail: CatalogDetail?
+    @State private var loadError: String?
+
+    var body: some View {
+        Group {
+            if let detail {
+                detailContent(detail)
+            } else if let loadError {
+                ContentUnavailableView("Equipment unavailable", systemImage: "exclamationmark.triangle", description: Text(loadError))
+            } else {
+                ProgressView("Loading equipment")
+            }
+        }
+        .navigationTitle(entry.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: entry.id) {
+            do {
+                let loadedDetail = try await Task.detached(priority: .userInitiated) {
+                    try catalog.loadDetail(for: entry)
+                }.value
+                detail = loadedDetail
+                WEGAnalytics.viewItem(name: entry.name, category: entry.domain.title)
+            } catch {
+                loadError = error.localizedDescription
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func detailContent(_ detail: CatalogDetail) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if detail.photos.isEmpty {
+                    LocalAssetImage(url: imageURL(for: entry), fit: true)
+                        .frame(height: 280)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                } else {
+                    TabView {
+                        ForEach(Array(detail.photos.enumerated()), id: \.offset) { photo in
+                            LocalAssetImage(url: try? catalog.assetURL(for: photo.element), fit: true)
+                                .clipShape(RoundedRectangle(cornerRadius: 16))
+                                .padding(.horizontal, 2)
+                        }
+                    }
+                    .tabViewStyle(.page)
+                    .frame(height: 300)
+                }
+
+                Text(detail.title)
+                    .font(.title2.bold())
+                Text(detail.description.isEmpty ? detail.title : detail.description)
+                    .font(.body)
+
+                factRow("Role", detail.role)
+                if !detail.origin.isEmpty { factRow("Origin", detail.origin) }
+                if !detail.introduced.isEmpty { factRow("Introduced", detail.introduced) }
+                if !detail.proliferation.isEmpty { factRow("Proliferation", detail.proliferation) }
+
+                ForEach(detail.sections) { section in
+                    SpecSectionView(section: section)
+                }
+            }
+            .padding()
+        }
+    }
+
+    private func imageURL(for entry: CatalogEntry) -> URL? {
+        try? catalog.assetURL(for: entry.imagePath)
+    }
+
+    private func factRow(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .top, spacing: 16) {
+            Text(label).fontWeight(.semibold)
+            Spacer(minLength: 8)
+            Text(value).multilineTextAlignment(.trailing)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 8)
+        .overlay(alignment: .bottom) {
+            Divider()
+        }
+    }
+}
+
+private struct SpecSectionView: View {
+    let section: SpecSection
+
+    var body: some View {
+        DisclosureGroup(section.name) {
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(Array(section.facts.enumerated()), id: \.offset) { _, fact in
+                    HStack(alignment: .top, spacing: 12) {
+                        Text(fact.label).fontWeight(.medium)
+                        Spacer(minLength: 8)
+                        Text(fact.value).multilineTextAlignment(.trailing)
+                    }
+                    .padding(.vertical, 6)
+                    Divider()
+                }
+                ForEach(section.sections) { child in
+                    SpecSectionView(section: child)
+                }
+            }
+            .padding(.top, 8)
+        }
+        .font(.headline)
+    }
+}

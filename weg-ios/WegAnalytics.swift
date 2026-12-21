@@ -6,39 +6,31 @@
 //  Copyright © 2019 James JM Taylor. All rights reserved.
 //
 
-import Foundation
-import Firebase
+import FirebaseAnalytics
 
-func saveQuizResults(categories: String, score: Int, difficulty: Difficulty) {
-    var difficultyInt = -1
-    switch difficulty {
-    case Difficulty.EASY: difficultyInt = 0
-    case Difficulty.MEDIUM: difficultyInt = 1
-    case Difficulty.HARD: difficultyInt = 2
+enum WEGAnalytics {
+    static func viewItemList(category: String) {
+        Analytics.logEvent("view_item_list", parameters: ["item_category": category])
     }
-    Analytics.logEvent(AnalyticsEventPostScore, parameters: [
-        AnalyticsParameterCharacter:categories,
-        AnalyticsParameterScore:score,
-        AnalyticsParameterLevel:difficultyInt,
-        ])
-}
 
-func saveUserSearch(searchQuery: String, resultCount: Int) {
-    Analytics.logEvent(AnalyticsEventSearch, parameters: [
-        AnalyticsParameterSearchTerm:searchQuery,
-        AnalyticsParameterNumberOfNights:resultCount
-        ])
-}
+    static func viewItem(name: String, category: String) {
+        Analytics.logEvent(
+            "view_item",
+            parameters: ["item_name": name, "item_category": category]
+        )
+    }
 
-func saveEquipmentView(equipmentName: String, category: String) {
-    Analytics.logEvent(AnalyticsEventViewItem, parameters: [
-        AnalyticsParameterItemCategory:category,
-        AnalyticsParameterItemName:equipmentName
-        ])
-}
+    static func search(query: String, resultCount: Int) {
+        Analytics.logEvent(
+            "search",
+            parameters: ["search_term": query, "number_of_results": resultCount]
+        )
+    }
 
-func saveTabView(tabName: String) {
-    Analytics.logEvent(AnalyticsEventViewItemList, parameters: [
-        AnalyticsParameterItemCategory:tabName
-        ])
+    static func quizCompleted(score: Int, difficulty: String) {
+        Analytics.logEvent(
+            "post_score",
+            parameters: ["score": score, "level": difficulty]
+        )
+    }
 }
