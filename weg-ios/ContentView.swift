@@ -54,7 +54,7 @@ private struct CatalogTabsView: View {
                     CatalogBrowseView(catalog: catalog, domain: domain)
                 }
                 .tabItem {
-                    Label(domain.title, systemImage: domain.symbol)
+                    Label(domain.title, image: domain.iconName)
                 }
             }
             NavigationStack {
@@ -68,11 +68,11 @@ private struct CatalogTabsView: View {
 }
 
 private extension EquipmentDomain {
-    var symbol: String {
+    var iconName: String {
         switch self {
-        case .land: "truck.box"
-        case .air: "airplane"
-        case .sea: "ferry"
+        case .land: "ic_land"
+        case .air: "ic_air"
+        case .sea: "ic_sea"
         }
     }
 }
