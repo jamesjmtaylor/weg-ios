@@ -128,6 +128,14 @@ struct StudySetupView: View {
         } message: {
             Text(message ?? "")
         }
+#if DEBUG
+        .task {
+            if StoreScreenshot.screen == "cards-study" {
+                difficulty = .easy
+                startStudySet()
+            }
+        }
+#endif
     }
 
     private func domainBinding(for domain: EquipmentDomain) -> Binding<Bool> {

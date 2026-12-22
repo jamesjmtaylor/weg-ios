@@ -36,8 +36,14 @@ struct CatalogRootView: View {
                     try Catalog.load()
                 }.value
                 catalog = loadedCatalog
+#if DEBUG
+                StoreScreenshot.report("ready")
+#endif
             } catch {
                 loadError = error.localizedDescription
+#if DEBUG
+                StoreScreenshot.report(error.localizedDescription)
+#endif
             }
             isLoading = false
         }
@@ -46,9 +52,19 @@ struct CatalogRootView: View {
 
 private struct CatalogTabsView: View {
     let catalog: Catalog
+    @State private var selectedTab = "land"
+
+    init(catalog: Catalog) {
+        self.catalog = catalog
+#if DEBUG
+        if let screen = StoreScreenshot.screen {
+            _selectedTab = State(initialValue: screen.hasPrefix("cards") ? "cards" : screen)
+        }
+#endif
+    }
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             ForEach(EquipmentDomain.allCases) { domain in
                 NavigationStack {
                     CatalogBrowseView(catalog: catalog, domain: domain)
@@ -56,6 +72,7 @@ private struct CatalogTabsView: View {
                 .tabItem {
                     Label(domain.title, image: domain.iconName)
                 }
+                .tag(domain.rawValue)
             }
             NavigationStack {
                 StudySetupView(catalog: catalog)
@@ -63,6 +80,7 @@ private struct CatalogTabsView: View {
             .tabItem {
                 Label("Cards", systemImage: "rectangle.stack")
             }
+            .tag("cards")
         }
     }
 }
@@ -286,6 +304,23 @@ private struct SpecSectionView: View {
 }
 
 #if DEBUG
+enum StoreScreenshot {
+    static var screen: String? {
+        ProcessInfo.processInfo.environment["WEG_SCREENSHOT_SCREEN"]
+    }
+
+    static func report(_ message: String) {
+        guard screen != nil else { return }
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("weg-screenshot-status.txt")
+        do {
+            try message.write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            NSLog("Could not write screenshot status: %@", error.localizedDescription)
+        }
+    }
+}
+
 struct CatalogPreview<Content: View>: View {
     @State private var result: Result<Catalog, Error>?
     @ViewBuilder let content: (Catalog) -> Content
