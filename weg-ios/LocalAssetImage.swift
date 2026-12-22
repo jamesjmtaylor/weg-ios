@@ -42,3 +42,24 @@ struct LocalAssetImage: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Equipment image") {
+    CatalogPreview { catalog in
+        if let entry = catalog.entries.first(where: { $0.imagePath != nil }),
+           let url = try? catalog.assetURL(for: entry.imagePath) {
+            LocalAssetImage(url: url, fit: true)
+                .frame(height: 220)
+                .padding()
+        } else {
+            ContentUnavailableView("No equipment image", systemImage: "photo")
+        }
+    }
+}
+
+#Preview("Missing image") {
+    LocalAssetImage(url: nil, fit: true)
+        .frame(height: 220)
+        .padding()
+}
+#endif

@@ -20,6 +20,7 @@
 		F10000000000000000000007 /* WEG_Data_20261216-191458Z in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000007 /* WEG_Data_20261216-191458Z */; };
 		F10000000000000000000008 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = F30000000000000000000001 /* FirebaseCore */; };
 		F10000000000000000000009 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = F30000000000000000000002 /* FirebaseAnalytics */; };
+		F1000000000000000000000A /* StudyProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000008 /* StudyProgressTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,6 +49,7 @@
 		F20000000000000000000005 /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
 		F20000000000000000000006 /* CatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogTests.swift; sourceTree = "<group>"; };
 		F20000000000000000000007 /* WEG_Data_20261216-191458Z */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "WEG_Data_20261216-191458Z"; sourceTree = "<group>"; };
+		F20000000000000000000008 /* StudyProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyProgressTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -74,6 +76,7 @@
 			isa = PBXGroup;
 			children = (
 				F20000000000000000000006 /* CatalogTests.swift */,
+				F20000000000000000000008 /* StudyProgressTests.swift */,
 				8F8B270820F11A45002A4617 /* Info.plist */,
 			);
 			path = wegUnitTests;
@@ -216,6 +219,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F10000000000000000000006 /* CatalogTests.swift in Sources */,
+				F1000000000000000000000A /* StudyProgressTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

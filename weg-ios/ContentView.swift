@@ -270,3 +270,55 @@ private struct SpecSectionView: View {
         .font(.headline)
     }
 }
+
+#if DEBUG
+struct CatalogPreview<Content: View>: View {
+    @State private var result: Result<Catalog, Error>?
+    @ViewBuilder let content: (Catalog) -> Content
+
+    var body: some View {
+        Group {
+            if let result {
+                switch result {
+                case .success(let catalog):
+                    content(catalog)
+                case .failure(let error):
+                    ContentUnavailableView(
+                        "Catalog unavailable",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(error.localizedDescription)
+                    )
+                }
+            } else {
+                ProgressView("Loading equipment catalog")
+            }
+        }
+        .task {
+            do {
+                let catalog = try await Task.detached(priority: .userInitiated) {
+                    try Catalog.load()
+                }.value
+                result = .success(catalog)
+            } catch {
+                result = .failure(error)
+            }
+        }
+    }
+}
+
+#Preview("Catalog") {
+    CatalogRootView()
+}
+
+#Preview("Equipment detail") {
+    CatalogPreview { catalog in
+        if let entry = catalog.entries.first {
+            NavigationStack {
+                EquipmentDetailView(catalog: catalog, entry: entry)
+            }
+        } else {
+            ContentUnavailableView("No equipment", systemImage: "shippingbox")
+        }
+    }
+}
+#endif

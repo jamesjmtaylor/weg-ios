@@ -29,6 +29,53 @@ private struct StudySession: Hashable, Identifiable {
     let difficulty: StudyDifficulty
 }
 
+struct StudyProgress: Equatable {
+    enum Feedback: Equatable {
+        case correct
+        case incorrect
+        case timedOut
+    }
+
+    private(set) var questionIndex = 0
+    private(set) var answeredCount = 0
+    private(set) var correctCount = 0
+    private(set) var feedback: Feedback?
+    private(set) var isComplete = false
+
+    var score: Int {
+        guard answeredCount > 0 else { return 0 }
+        return correctCount * 100 / answeredCount
+    }
+
+    mutating func answer(isCorrect: Bool) {
+        guard feedback == nil && !isComplete else { return }
+        answeredCount += 1
+        if isCorrect {
+            correctCount += 1
+            feedback = .correct
+        } else {
+            feedback = .incorrect
+        }
+    }
+
+    mutating func timeOut() {
+        guard feedback == nil && !isComplete else { return }
+        answeredCount += 1
+        feedback = .timedOut
+    }
+
+    mutating func advance(questionCount: Int) -> Bool {
+        guard feedback != nil && !isComplete else { return false }
+        if questionIndex + 1 == questionCount {
+            isComplete = true
+            return true
+        }
+        questionIndex += 1
+        feedback = nil
+        return false
+    }
+}
+
 struct StudySetupView: View {
     let catalog: Catalog
     @State private var quantity = 20.0
@@ -56,11 +103,15 @@ struct StudySetupView: View {
                     Toggle(domain.title, isOn: domainBinding(for: domain))
                 }
             }
-
-            Section {
-                Button("Start study set", systemImage: "play.fill", action: startStudySet)
-                    .frame(maxWidth: .infinity)
-            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button("Start study set",
+                   systemImage: "play.fill",
+                   action: startStudySet
+            )
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .padding(.bottom)
         }
         .contentMargins(.top, 0, for: .scrollContent)
         .toolbar(.hidden, for: .navigationBar)
@@ -114,63 +165,69 @@ private struct StudyGameView: View {
     let session: StudySession
     let catalog: Catalog
     @Environment(\.dismiss) private var dismiss
-    @State private var questionIndex = 0
+    @State private var progress = StudyProgress()
     @State private var options = [CatalogEntry]()
     @State private var timeRemaining = 0
-    @State private var totalGuesses = 0
-    @State private var incorrectGuesses = 0
     @State private var completed = false
 
-    private var currentQuestion: CatalogEntry { session.questions[questionIndex] }
-    private var score: Int {
-        guard totalGuesses > 0 else { return 0 }
-        return Int(Double(totalGuesses - incorrectGuesses) / Double(totalGuesses) * 100)
-    }
+    private var currentQuestion: CatalogEntry { session.questions[progress.questionIndex] }
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("\(questionIndex + 1) of \(session.questions.count)")
+            Text("\(progress.questionIndex + 1) of \(session.questions.count)")
                 .font(.headline)
             LocalAssetImage(url: imageURL(for: currentQuestion), fit: true)
                 .frame(maxHeight: 220)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
-            if let limit = session.difficulty.timeLimit {
+            if session.difficulty.timeLimit != nil {
                 Text(String(format: "00:%02d Remaining", timeRemaining))
                     .monospacedDigit()
                     .foregroundStyle(timeRemaining <= 3 ? .red : .primary)
                     .accessibilityLabel("\(timeRemaining) seconds remaining")
-                    .task(id: questionIndex) {
-                        await runTimer(limit: limit)
+                    .task(id: progress) {
+                        await runTimer()
                     }
             }
-            ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
-                    ForEach(options) { option in
-                        Button(option.name) {
-                            choose(option)
+            if let feedback = progress.feedback {
+                Text(feedbackMessage(feedback))
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Spacer()
+                Button(progress.questionIndex + 1 == session.questions.count ? "View results" : "Next") {
+                    advance()
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .frame(maxWidth: .infinity)
+            } else {
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 10)], spacing: 10) {
+                        ForEach(options) { option in
+                            Button(option.name) {
+                                progress.answer(isCorrect: option.id == currentQuestion.id)
+                            }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.roundedRectangle)
+                            .controlSize(.large)
+                            .frame(maxWidth: .infinity, minHeight: 54)
                         }
-                        .buttonStyle(.bordered)
-                        .frame(maxWidth: .infinity, minHeight: 54)
                     }
                 }
+                .frame(maxHeight: .infinity)
             }
-            .frame(maxHeight: .infinity)
         }
         .padding()
         .navigationTitle("Identify the Equipment")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Close") { dismiss() }
-            }
+        .onAppear {
+            if options.isEmpty { prepareQuestion() }
         }
-        .onAppear(perform: prepareQuestion)
         .alert("Study set complete", isPresented: $completed) {
             Button("Study again") { restart() }
             Button("Done", role: .cancel) { dismiss() }
         } message: {
-            Text("You got \(score)% correct.")
+            Text("You got \(progress.score)% correct.")
         }
     }
 
@@ -188,50 +245,75 @@ private struct StudyGameView: View {
         timeRemaining = session.difficulty.timeLimit ?? 0
     }
 
-    private func choose(_ answer: CatalogEntry) {
-        totalGuesses += 1
-        guard answer.id == currentQuestion.id else {
-            incorrectGuesses += 1
-            return
+    private func feedbackMessage(_ feedback: StudyProgress.Feedback) -> String {
+        switch feedback {
+        case .correct:
+            "Correct: \(currentQuestion.name)"
+        case .incorrect:
+            "The answer was \(currentQuestion.name)."
+        case .timedOut:
+            "Time ran out. The answer was \(currentQuestion.name)."
         }
-        advance()
     }
 
-    private func advance(timedOut: Bool = false) {
-        if timedOut {
-            totalGuesses += 1
-            incorrectGuesses += 1
-        }
-        if questionIndex + 1 == session.questions.count {
+    private func advance() {
+        guard progress.feedback != nil && !progress.isComplete else { return }
+        if progress.advance(questionCount: session.questions.count) {
             completed = true
-            WEGAnalytics.quizCompleted(score: score, difficulty: session.difficulty.rawValue)
-            return
+            WEGAnalytics.quizCompleted(score: progress.score, difficulty: session.difficulty.rawValue)
+        } else {
+            prepareQuestion()
         }
-        questionIndex += 1
-        prepareQuestion()
     }
 
     private func restart() {
-        questionIndex = 0
-        totalGuesses = 0
-        incorrectGuesses = 0
+        progress = StudyProgress()
         completed = false
         prepareQuestion()
     }
 
-    private func runTimer(limit: Int) async {
-        guard session.difficulty.timeLimit != nil else { return }
+    private func runTimer() async {
+        guard progress.feedback == nil && !progress.isComplete else { return }
         while !Task.isCancelled && timeRemaining > 0 {
             do {
                 try await Task.sleep(for: .seconds(1))
             } catch {
                 return
             }
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled && progress.feedback == nil else { return }
             timeRemaining -= 1
         }
         if !Task.isCancelled && timeRemaining == 0 {
-            advance(timedOut: true)
+            progress.timeOut()
         }
     }
 }
+
+#if DEBUG
+#Preview("Study setup") {
+    CatalogPreview { catalog in
+        NavigationStack {
+            StudySetupView(catalog: catalog)
+        }
+    }
+}
+
+#Preview("Study game") {
+    CatalogPreview { catalog in
+        if !catalog.entries.isEmpty {
+            NavigationStack {
+                StudyGameView(
+                    session: StudySession(
+                        questions: Array(catalog.entries.prefix(10)),
+                        availableAnswers: catalog.entries,
+                        difficulty: .easy
+                    ),
+                    catalog: catalog
+                )
+            }
+        } else {
+            ContentUnavailableView("No equipment", systemImage: "shippingbox")
+        }
+    }
+}
+#endif
