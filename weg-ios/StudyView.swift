@@ -62,7 +62,8 @@ struct StudySetupView: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .navigationTitle("Cards")
+        .contentMargins(.top, 0, for: .scrollContent)
+        .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(item: $session) { session in
             StudyGameView(session: session, catalog: catalog)
         }
@@ -158,6 +159,7 @@ private struct StudyGameView: View {
         .padding()
         .navigationTitle("Identify the Equipment")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Close") { dismiss() }

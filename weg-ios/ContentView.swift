@@ -81,45 +81,70 @@ private struct CatalogBrowseView: View {
     let catalog: Catalog
     let domain: EquipmentDomain
     @State private var query = ""
+    @FocusState private var searchFocused: Bool
 
     private var results: [CatalogEntry] {
         catalog.entries(for: domain).filter { $0.matches(query) }
     }
 
     var body: some View {
-        ScrollView {
-            if results.isEmpty {
-                ContentUnavailableView.search(text: query)
-                    .padding(.top, 48)
-            } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                    ForEach(results) { entry in
-                        NavigationLink(value: entry) {
-                            VStack(alignment: .leading, spacing: 8) {
-                                LocalAssetImage(url: imageURL(for: entry), fit: false)
-                                    .frame(height: 110)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                                Text(entry.name)
-                                    .font(.subheadline)
-                                    .lineLimit(3)
-                                    .multilineTextAlignment(.leading)
-                                    .foregroundStyle(.primary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                            .padding(8)
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
-                        }
-                        .buttonStyle(.plain)
+        VStack(spacing: 0) {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                TextField("Search equipment", text: $query)
+                    .focused($searchFocused)
+                    .submitLabel(.search)
+                    .autocorrectionDisabled()
+                    .onSubmit {
+                        WEGAnalytics.search(query: query, resultCount: results.count)
+                        searchFocused = false
                     }
+                if !query.isEmpty {
+                    Button {
+                        query = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityLabel("Clear search")
                 }
-                .padding()
             }
+            .padding(8)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
+            .padding([.horizontal, .top])
+
+            ScrollView {
+                if results.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                        .padding(.top, 48)
+                } else {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                        ForEach(results) { entry in
+                            NavigationLink(value: entry) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    LocalAssetImage(url: imageURL(for: entry), fit: false)
+                                        .frame(height: 110)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    Text(entry.name)
+                                        .font(.subheadline)
+                                        .lineLimit(3)
+                                        .multilineTextAlignment(.leading)
+                                        .foregroundStyle(.primary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
+                                .padding(8)
+                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding()
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
         }
-        .navigationTitle(domain.title)
-        .searchable(text: $query, prompt: "Search equipment")
-        .onSubmit(of: .search) {
-            WEGAnalytics.search(query: query, resultCount: results.count)
-        }
+        .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(for: CatalogEntry.self) { entry in
             EquipmentDetailView(catalog: catalog, entry: entry)
         }
@@ -151,6 +176,7 @@ private struct EquipmentDetailView: View {
         }
         .navigationTitle(entry.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .task(id: entry.id) {
             do {
                 let loadedDetail = try await Task.detached(priority: .userInitiated) {
