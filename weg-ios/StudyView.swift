@@ -9,8 +9,8 @@ private enum StudyDifficulty: String, CaseIterable, Identifiable {
     var numberOfChoices: Int {
         switch self {
         case .easy: 3
-        case .medium: 6
-        case .hard: 9
+        case .medium: 4
+        case .hard: 5
         }
     }
     var timeLimit: Int? {
@@ -115,8 +115,10 @@ struct StudySetupView: View {
         }
         .contentMargins(.top, 0, for: .scrollContent)
         .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(item: $session) { session in
-            StudyGameView(session: session, catalog: catalog)
+        .fullScreenCover(item: $session) { session in
+            NavigationStack {
+                StudyGameView(session: session, catalog: catalog)
+            }
         }
         .alert("Study set unavailable", isPresented: Binding(
             get: { message != nil },
@@ -220,6 +222,13 @@ private struct StudyGameView: View {
         .navigationTitle("Identify the Equipment")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Close", systemImage: "xmark") {
+                    dismiss()
+                }
+            }
+        }
         .onAppear {
             if options.isEmpty { prepareQuestion() }
         }

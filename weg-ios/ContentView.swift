@@ -81,6 +81,7 @@ private struct CatalogBrowseView: View {
     let catalog: Catalog
     let domain: EquipmentDomain
     @State private var query = ""
+    @State private var selectedEntry: CatalogEntry?
     @FocusState private var searchFocused: Bool
 
     private var results: [CatalogEntry] {
@@ -121,7 +122,10 @@ private struct CatalogBrowseView: View {
                 } else {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                         ForEach(results) { entry in
-                            NavigationLink(value: entry) {
+                            Button {
+                                searchFocused = false
+                                selectedEntry = entry
+                            } label: {
                                 VStack(alignment: .leading, spacing: 8) {
                                     LocalAssetImage(url: imageURL(for: entry), fit: false)
                                         .frame(height: 110)
@@ -145,8 +149,10 @@ private struct CatalogBrowseView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(for: CatalogEntry.self) { entry in
-            EquipmentDetailView(catalog: catalog, entry: entry)
+        .fullScreenCover(item: $selectedEntry) { entry in
+            NavigationStack {
+                EquipmentDetailView(catalog: catalog, entry: entry)
+            }
         }
         .onAppear {
             WEGAnalytics.viewItemList(category: domain.title)
@@ -161,6 +167,7 @@ private struct CatalogBrowseView: View {
 private struct EquipmentDetailView: View {
     let catalog: Catalog
     let entry: CatalogEntry
+    @Environment(\.dismiss) private var dismiss
     @State private var detail: CatalogDetail?
     @State private var loadError: String?
 
@@ -177,6 +184,13 @@ private struct EquipmentDetailView: View {
         .navigationTitle(entry.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Close", systemImage: "xmark") {
+                    dismiss()
+                }
+            }
+        }
         .task(id: entry.id) {
             do {
                 let loadedDetail = try await Task.detached(priority: .userInitiated) {
